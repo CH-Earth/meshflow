@@ -135,7 +135,7 @@ def prepare_mesh_forcing(
     ds = ds.pint.dequantify()
 
     # rename remapped output name
-    var = [i for i in ds.dims.keys() if i != 'time']
+    var = [i for i in ds.sizes if i != 'time']
     ds = ds.transpose().rename({var[0]: hru_dim})
 
     # convert calendar to 'standard' based on MESH's input standard
