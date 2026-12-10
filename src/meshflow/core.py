@@ -2171,7 +2171,7 @@ class MESHWorkflow(object):
                 ds = ds.drop_vars(v)
 
         # fix coordinates of the forcing and ddb objects
-        ds = xr.combine_by_coords([self._coords_ds, ds])
+        ds = xr.combine_by_coords([self._coords_ds, ds], join='outer')
 
         # adding `crs` variable to both main Dataset groups
         # i.e., forcing and drainage database

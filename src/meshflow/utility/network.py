@@ -126,7 +126,7 @@ def extract_rank_next(
     for k in range(na):
         if (to_segment[k] != outlet_value):
             r = np.where(to_segment[k] == seg_id)[0] + 1
-            next_var[k] = r
+            next_var[k] = r.item()
         else:
             next_var[k] = 0
 
@@ -227,7 +227,7 @@ def _prepare_landcover_mesh(
     landcover = landcover.loc[:, landcover.sum(axis=0) > 0]
 
     # removing non-digit characters from columns, if any
-    landcover.columns = [int(re.sub('\D', '', c)) for c in landcover.columns]
+    landcover.columns = [int(re.sub(r'\D', '', c)) for c in landcover.columns]
 
     # set column name for landcover classes
     landcover.columns.name = gru_dim
@@ -448,7 +448,7 @@ def prepare_mesh_ddb(
         grid_area_ds]
 
     # merging all xarray objects into one
-    ddb = xr.combine_by_coords(ds_list, compat='override')
+    ddb = xr.combine_by_coords(ds_list, compat='override', join='outer')
 
     # only select `include_vars` variable(s) while renaming
     # based on the _values_ (NOT KEYS) of the dictionary
